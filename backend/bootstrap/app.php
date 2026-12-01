@@ -19,7 +19,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'rol' => VerificarRol::class,
         ]);
     })
-        ->withExceptions(function (Exceptions $exceptions) {
+    ->withExceptions(function (Exceptions $exceptions) {
+        $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('api/*'));
+
         $exceptions->render(function (AuthenticationException $e, Request $request) {
             return response()->json(['message' => 'No autenticado.'], 401);
         });

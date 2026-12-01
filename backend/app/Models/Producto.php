@@ -12,6 +12,7 @@ class Producto extends Model
 
     public const ACTIVO = 'ACTIVO';
     public const INACTIVO = 'INACTIVO';
+    public const STOCK_BAJO = 15;
 
     protected $table = 'productos';
 
