@@ -22,5 +22,7 @@ class DatabaseSeeder extends Seeder
             'password_hash' => 'Operador12345',
             'rol' => 'operador',
         ]);
+
+        $this->call(ProductoSeeder::class);
     }
 }
